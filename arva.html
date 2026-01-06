@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kenangan Bersama Sahabat</title>
+    <style>
+        /* Reset CSS */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            background-color: #f8f8f8;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        /* Header */
+        header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: #fff;
+            text-align: center;
+            padding: 2rem 0;
+            margin-bottom: 2rem;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        header h1 {
+            font-size: 2.5rem;
+            letter-spacing: 1px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        }
+
+        /* Main Content */
+        main {
+            padding: 2rem;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        /* Login Form */
+        #login-form {
+            background-color: #fff;
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
+            width: 100%;
+            max-width: 500px;
+            transition: transform 0.3s ease-in-out;
+        }
+
+        #login-form:hover {
+            transform: translateY(-5px);
+        }
+
+        #login-form h2 {
+            text-align: center;
+            color: #555;
+            margin-bottom: 1.5rem;
+            font-weight: 500;
+        }
+
+        #login-form label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: #777;
+        }
+
+        #login-form input[type="text"],
+        #login-form input[type="password"] {
+            width: 100%;
+            padding: 0.75rem;
+            margin-bottom: 1.25rem;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            transition: border-color 0.3s;
+        }
+
+        #login-form input[type="text"]:focus,
+        #login-form input[type="password"]:focus {
+            border-color: #667eea;
+            outline: none;
+        }
+
+        #login-form button {
+            background: linear-gradient(to right, #667eea, #764ba2);
+            color: #fff;
+            padding: 0.8rem 1.5rem;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            width: 100%;
+            font-size: 1rem;
+            transition: background 0.3s;
+        }
+
+        #login-form button:hover {
+            background: linear-gradient(to right, #764ba2, #667eea);
+        }
+
+        #login-error {
+            color: #e44d26;
+            margin-top: 0.75rem;
+            text-align: center;
+            font-size: 0.9rem;
+        }
+
+        /* About Friend Section */
+        #about-friend {
+            background-color: #fff;
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
+            width: 100%;
+            max-width: 800px;
+            margin-top: 2rem;
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.5s, transform 0.5s;
+        }
+
+        #about-friend.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        #about-friend h2 {
+            color: #555;
+            margin-bottom: 1.5rem;
+            font-weight: 500;
+            text-align: center;
+        }
+
+        #about-friend p {
+            color: #666;
+            font-size: 1.1rem;
+            line-height: 1.7;
+        }
+
+        /* Photo Gallery Section */
+        #photo-gallery {
+            background-color: #fff;
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
+            width: 100%;
+            max-width: 900px;
+            margin-top: 2rem;
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.5s, transform 0.5s;
+        }
+
+        #photo-gallery.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        #photo-gallery h2 {
+            color: #555;
+            margin-bottom: 1.5rem;
+            font-weight: 500;
+            text-align: center;
+        }
+
+        .gallery {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 1.5rem;
+        }
+
+        .gallery img {
+            width: 100%;
+            max-width: 200px;
+            height: auto;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            cursor: pointer;
+            transition: transform 0.3s ease-in-out;
+        }
+
+        .gallery img:hover {
+            transform: scale(1.05);
+        }
+
+        #photo-description {
+            margin-top: 1.5rem;
+            padding: 1rem;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            background-color: #f9f9f9;
+            text-align: center;
+            color: #555;
+            font-style: italic;
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 1.5rem 0;
+            background-color: #333;
+            color: #fff;
+            margin-top: 2rem;
+        }
+
+        /* Hidden Class */
+        .hidden {
+            opacity: 0;
+            transform: translateY(20px);
+            display: none; /* Tambahkan display: none agar benar-benar tersembunyi */
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>Kenangan Bersama XI AKL</h1>
+    </header>
+
+    <main>
+        <section id="login-form">
+            <h2>Login</h2>
+            <form id="login">
+                <label for="username">Username:</label>
+                <input type="text" id="username" name="username" required>
+                <label for="password">Password:</label>
+                <input type="password" id="password" name="password" required>
+                <button type="submit">Masuk</button>
+            </form>
+            <p id="login-error" class="error"></p>
+        </section>
+
+        <section id="about-friend" class="hidden">
+            <h2>Tentang ARVA SIGIT AULAWI</h2>
+            <p>
+                "Temanku, perpisahan ini memang berat, tapi aku tahu bahwa jarak tidak akan pernah bisa menghapus ikatan persahabatan kita. Kamu adalah salah satu orang terbaik yang pernah hadir dalam hidupku, dan aku sangat berterima kasih untuk setiap pelajaran, dukungan, dan cinta yang kamu berikan. Jangan pernah lupakan aku, dan aku pun takkan pernah melupakanmu. Semoga sukses selalu, ya!"
+            </p>
+        </section>
+
+        <section id="photo-gallery" class="hidden">
+            <h2>Galeri Foto Kenangan</h2>
+            <div class="gallery" id="image-container">
+                <!-- Gambar-gambar akan ditambahkan di sini setelah login -->
+            </div>
+            <div id="photo-description">Klik pada gambar untuk melihat deskripsi.</div>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2024/2025 Kenangan Indah</p>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const loginForm = document.getElementById('login');
+            const usernameInput = document.getElementById('username');
+            const passwordInput = document.getElementById('password');
+            const loginError = document.getElementById('login-error');
+
+            const aboutFriendSection = document.getElementById('about-friend');
+            const photoGallerySection = document.getElementById('photo-gallery');
+            const loginSection = document.getElementById('login-form');
+            const photoDescription = document.getElementById('photo-description');
+            const imageContainer = document.getElementById('image-container');
+
+            loginForm.addEventListener('submit', function(event) {
+                event.preventDefault();
+
+                const username = usernameInput.value;
+                const password = passwordInput.value;
+
+                // Contoh sederhana, ganti dengan logika otentikasi yang sesuai
+                if (username === 'sahabat' && password === 'kenangan') {
+                    loginSection.classList.add('hidden');
+                    aboutFriendSection.classList.remove('hidden');
+                    photoGallerySection.classList.remove('hidden');
+                    aboutFriendSection.classList.add('show');
+                    photoGallerySection.classList.add('show');
+
+                    // Tambahkan gambar setelah login berhasil
+                    const images = [
+                        { src: 'd:\html\foto\arva.jpeg', alt: 'link nang iki', description: 'aduh bukan' },
+                        { src: 'd:\html\foto\sigit (1).jpeg', alt: 'klik nomor 5', description: 'kurang beruntung' },
+                        { src: 'd:\html\foto\sigit (2).jpeg', alt: '4 noh yang punya', description: 'coba lagi' },
+                        { src: 'd:\html\foto\sigit (3).jpeg', alt: 'iki', description: 'Membuat kue bersama, hasilnya berantakan tapi seru!' },
+                        { src: 'd:\html\foto\sigit (4).jpeg', alt: 'tanya ke tiga', description: 'pasti dapet' }
+                    ]
+                    // Hanya ambil 5 gambar pertama
+                    const firstFiveImages = images.slice(0, 5);
+
+                    firstFiveImages.forEach(image => {
+                        const img = document.createElement('img');
+                        img.src = image.src;
+                        img.alt = image.alt;
+                        img.setAttribute('data-description', image.description);
+                        imageContainer.appendChild(img);
+
+                        img.addEventListener('click', function() {
+                            photoDescription.textContent = this.getAttribute('data-description');
+                        });
+                    });
+
+                } else {
+                    loginError.textContent = 'Username atau password salah.';
+                }
+            });
+        });
+    </script>
+
+</body>
+</html>
